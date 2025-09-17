@@ -21,7 +21,6 @@ class CrtSh():
         rjson = response.json()
         return rjson
 
-
     def get_all(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com") known to crt.sh."""
         response = self._call(identity)
@@ -33,11 +32,11 @@ class CrtSh():
 
     def get_wo_expired(self, identity: str) -> List[Dict[str, Any]]:
         """Request only certficates for a given identity (i.e. "host.com") that are still valid."""
-        return self._call(identity, exclude="expired")
+        return self._call(identity, deduplicate="Y")
 
     def get_wo_duplicates(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com"), deduplicated by certificate."""
-        return self._call(identity, deduplicate="Y")
+        return self._call(identity, exclude="expired")
 
     def get_wo_expired_and_duplicates(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com") that are still valid, deduplicated by certificate."""
