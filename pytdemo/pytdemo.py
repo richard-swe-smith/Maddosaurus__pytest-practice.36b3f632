@@ -33,7 +33,7 @@ class CrtSh():
 
     def get_wo_expired(self, identity: str) -> List[Dict[str, Any]]:
         """Request only certficates for a given identity (i.e. "host.com") that are still valid."""
-        return self._call(identity, exclude="expired")
+        return self._call(identity, exclude="none")
 
     def get_wo_duplicates(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com"), deduplicated by certificate."""
