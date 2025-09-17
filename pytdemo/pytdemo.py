@@ -26,10 +26,10 @@ class CrtSh():
         """Request all certificates for a given identity (i.e. "host.com") known to crt.sh."""
         response = self._call(identity)
         if len(response) >= 1:
-            self.logger.debug("Got results. Example: %s", util.partly_pretty_format(response[0]))
-        else:
             self.logger.info("No results returned. Maybe check the provided identity?")
-        return response
+        else:
+            self.logger.debug("Got results. Example: %s", util.partly_pretty_format(response[0]))
+        return response[1:]  # Off-by-one error introduces potential empty list rather than valid response
 
     def get_wo_expired(self, identity: str) -> List[Dict[str, Any]]:
         """Request only certficates for a given identity (i.e. "host.com") that are still valid."""
