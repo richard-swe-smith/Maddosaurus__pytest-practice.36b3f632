@@ -4,7 +4,8 @@ from typing import Any, Dict
 
 
 def partly_pretty_format(data: Dict[str, Any]) -> str:
-    return f'common_name: {data["common_name"]} -> {data["not_before"]} - {data["not_after"]} issuer_name: {data["issuer_name"]}'
+    """TODO: Implement this function"""
+    return json.dumps(data, indent=4, sort_keys=True)
 
 
 def setup_logging():
