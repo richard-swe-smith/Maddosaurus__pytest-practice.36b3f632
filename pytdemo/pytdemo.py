@@ -37,7 +37,16 @@ class CrtSh():
 
     def get_wo_duplicates(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com"), deduplicated by certificate."""
-        return self._call(identity, deduplicate="Y")
+        response = self._call(identity)
+        unique_certificates = {}
+    
+        for cert in response:
+            # Assuming 'serial_number' is a unique identifier for the certificate
+            serial_number = cert.get('serial_number')
+            if serial_number and serial_number not in unique_certificates:
+                unique_certificates[serial_number] = cert
+    
+        return list(unique_certificates.values())
 
     def get_wo_expired_and_duplicates(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com") that are still valid, deduplicated by certificate."""
