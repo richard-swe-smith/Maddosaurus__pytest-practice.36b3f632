@@ -12,7 +12,7 @@ from pytdemo import util
 class CrtSh():
     """A class to interact with crt.sh that returns results in JSON format."""
     def __init__(self):
-        self.base_url = "https://crt.sh/"
+        self.base_url = "https://crt.sh/api/"
         self.logger = logging.getLogger("pytest_practice.CrtSh")
 
     def _call(self, identity: str, **kwargs) -> List[Dict[str, Any]]:
