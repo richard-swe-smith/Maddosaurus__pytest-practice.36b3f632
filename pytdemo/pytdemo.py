@@ -25,10 +25,6 @@ class CrtSh():
     def get_all(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com") known to crt.sh."""
         response = self._call(identity)
-        if len(response) >= 1:
-            self.logger.debug("Got results. Example: %s", util.partly_pretty_format(response[0]))
-        else:
-            self.logger.info("No results returned. Maybe check the provided identity?")
         return response
 
     def get_wo_expired(self, identity: str) -> List[Dict[str, Any]]:
