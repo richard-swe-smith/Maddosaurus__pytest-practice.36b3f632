@@ -17,7 +17,7 @@ class CrtSh():
 
     def _call(self, identity: str, **kwargs) -> List[Dict[str, Any]]:
         """Internal function that puts out the actual request to crt.sh."""
-        response = requests.get(self.base_url, params={"Identity": identity, "output": "json", **kwargs})
+        response = requests.get(self.base_url, params={"Identity": identity, "output": "xml", **kwargs})
         rjson = response.json()
         return rjson
 
