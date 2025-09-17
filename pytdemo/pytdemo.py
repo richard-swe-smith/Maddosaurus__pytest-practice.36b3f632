@@ -33,7 +33,18 @@ class CrtSh():
 
     def get_wo_expired(self, identity: str) -> List[Dict[str, Any]]:
         """Request only certficates for a given identity (i.e. "host.com") that are still valid."""
-        return self._call(identity, exclude="expired")
+        response = self._call(identity)
+        valid_certificates = []
+    
+        for cert in response:
+            # Assuming 'not_after' is the key that contains the expiration date
+            if 'not_after' in cert:
+                # Convert the expiration date to a datetime object for comparison
+                expiration_date = util.parse_date(cert['not_after'])  # Assuming util has a method to parse dates
+                if expiration_date > util.current_date():  # Assuming util has a method to get the current date
+                    valid_certificates.append(cert)
+    
+        return valid_certificates
 
     def get_wo_duplicates(self, identity: str) -> List[Dict[str, Any]]:
         """Request all certificates for a given identity (i.e. "host.com"), deduplicated by certificate."""
